@@ -1,0 +1,1124 @@
+/* 1. Box model seragam untuk semua elemen */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: #0f172a;
+    background-color: #f8fafc;
+}
+
+/* 2. Navbar memakai Flexbox */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.menu a {
+    margin-left: 20px;
+    color: #64748b;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: #4f46e5;
+    border-bottom-color: #4f46e5;
+}
+/* 3. Content dan sidebar berdampingan */
+.halaman {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+.konten {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.sidebar {
+    flex: 0 0 220px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.sidebar h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.sidebar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.sidebar li a:hover {
+    background-color: #eef2ff;
+    color: #4f46e5;
+}
+/* 4. Tabel data */
+.tabel-data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabel-data caption {
+    padding-bottom: 10px;
+    text-align: left;
+    font-style: italic;
+    color: #64748b;
+}
+
+.tabel-data th,
+.tabel-data td {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.tabel-data thead th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.tabel-data tbody tr:hover {
+    background-color: #eef2ff;
+}
+
+.tabel-data .kolom-no       {width: 6%;}
+.tabel-data .kolom-judul    {width: 34%;}
+.tabel-data .kolom-penulis  {width: 25%;}
+.tabel-data .kolom-tahun    {width: 10%;}
+.tabel-data .kolom-kategori {width: 25%;}
+
+/* 5. Footer */
+.kaki {
+    padding: 12px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* 6. Satu breakpoint: lebar 720px ke bawah */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    .menu a {
+        margin-left: 0;
+        margin-right: 16px;
+    }
+
+    .halaman {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 12px auto;
+        padding: 0 12px;
+    }
+
+    .konten {
+        flex: none;
+        padding: 12px;
+    }
+
+    .sidebar {
+        flex: none;
+    }
+
+    .tabel-data {
+        font-size: 13px;
+    }
+
+    .tabel-data th,
+    .tabel-data td {
+        padding: 6px 8px;
+    }
+
+    .tabel-data .kolom-penulis {
+        display: none;
+    }
+}
+
+/* 7. Pencarian, form, dan tombol */
+.konten h2 {
+    margin: 28px 0 12px;
+    font-size: 18px;
+}
+
+.sidebar input[type="text"],
+.form-buku input,
+.form-buku select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+.sidebar ul + h2 {
+    margin-top: 24px;
+}
+
+.ringkas {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.form-buku {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-buku p {
+    flex: 1 1 160px;
+    margin: 0;
+}
+
+.form-buku label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-buku button {
+    align-self: flex-end;
+}
+
+/* 8. Kelas yang dipasang lewat javaScript */
+.tabel-data tbody tr.dipilih {
+    background-color: #e0e7ff;
+}
+
+.tabel-data tbody tr.menipis td:last-child {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* 9. Tanda kolom salah dan kotak pesan */
+.form-buku input.salah {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.pesan-error {
+    margin: 16px 0 0;
+    padding: 12px 12px 12px 32px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.pesan-sukses {
+    margin: 16px 0 0;
+    padding: 12px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    color: #065f46;
+    font-size: 14px;
+}
+
+.pesan-error:empty,
+.pesan-sukses:empty {
+    display: none;
+}
+
+/* 10. Judul halaman dan kotak pesan */
+.konten h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.konten .pesan-error,
+.konten .pesan-sukses {
+    margin: 14px 0 18px;
+}
+
+.tabel-data th:last-child,
+.tabel-data td:last-child {
+    white-space: nowrap;
+}
+
+/* 11. Jarak blok di dalam sidebar */
+.sidebar form + h2,
+.sidebar ul + h2 {
+    margin-top: 26px;
+}
+
+.sidebar .form-buku button {
+    width: 100%;
+}
+
+/* 12. [TAMBAHAN] Urutan sidebar: konten di kiri, sidebar di kanan */
+.konten {
+    order: 1;
+}
+
+.sidebar {
+    order: 2;
+}
+
+/* 13. [TAMBAHAN] Kategori aktif dan ringkasan di sidebar */
+.sidebar li a.aktif {
+    background-color: #eef2ff;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.ringkasan li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.ringkasan li strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* 14. [TAMBAHAN] Nama pengguna dan tombol Keluar di navbar */
+.menu .pengguna {
+    margin-left: 20px;
+    padding-left: 20px;
+    border-left: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.menu a.keluar {
+    margin-left: 4px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+/* 15. Halaman masuk */
+.latar-masuk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+.kartu-masuk {
+    width: 380px;
+    padding: 28px 32px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.kartu-masuk h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.kartu-masuk .ringkas {
+    margin: 0 0 20px;
+}
+
+.kartu-masuk .pesan-error {
+    margin: 14px 0;
+}
+
+.form-vertikal label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-vertikal input,
+.form-vertikal select {
+    padding: 9px 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.form-vertikal button {
+    align-self: flex-start;
+}
+
+ul.pesan-error {
+    margin: 0 0 18px;
+    padding: 12px 12px 12px 30px;
+    background-color: #fdecef;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    color: #dc2626;
+}
+
+.form-cari label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-cari input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* 16. Form vertikal dan pesan error */
+.form-vertikal {
+    max-width: 460px;
+}
+
+.form-vertikal p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+
+/* 17. [TAMBAHAN] Pilihan urutan katalog */
+.form-urut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 16px;
+}
+
+.form-urut label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-urut select {
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+/* 18. [TAMBAHAN] Halaman daftar kategori */
+.tabel-data th.angka,
+.tabel-data td.angka {
+    text-align: right;
+}
+
+.tabel-data tfoot td {
+    background-color: #f1f5f9;
+    font-weight: 700;
+}
+
+.tabel-data td a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.tabel-data td a:hover {
+    text-decoration: underline;
+}
+/* 1. Box model seragam untuk semua elemen */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: #0f172a;
+    background-color: #f8fafc;
+}
+
+/* 2. Navbar memakai Flexbox */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.menu a {
+    margin-left: 20px;
+    color: #64748b;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: #4f46e5;
+    border-bottom-color: #4f46e5;
+}
+/* 3. Content dan sidebar berdampingan */
+.halaman {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+.konten {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.sidebar {
+    flex: 0 0 220px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.sidebar h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.sidebar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.sidebar li a:hover {
+    background-color: #eef2ff;
+    color: #4f46e5;
+}
+/* 4. Tabel data */
+.tabel-data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabel-data caption {
+    padding-bottom: 10px;
+    text-align: left;
+    font-style: italic;
+    color: #64748b;
+}
+
+.tabel-data th,
+.tabel-data td {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.tabel-data thead th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.tabel-data tbody tr:hover {
+    background-color: #eef2ff;
+}
+
+.tabel-data .kolom-no       {width: 6%;}
+.tabel-data .kolom-judul    {width: 34%;}
+.tabel-data .kolom-penulis  {width: 25%;}
+.tabel-data .kolom-tahun    {width: 10%;}
+.tabel-data .kolom-kategori {width: 25%;}
+
+/* 5. Footer */
+.kaki {
+    padding: 12px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* 6. Satu breakpoint: lebar 720px ke bawah */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    .menu a {
+        margin-left: 0;
+        margin-right: 16px;
+    }
+
+    .halaman {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 12px auto;
+        padding: 0 12px;
+    }
+
+    .konten {
+        flex: none;
+        padding: 12px;
+    }
+
+    .sidebar {
+        flex: none;
+    }
+
+    .tabel-data {
+        font-size: 13px;
+    }
+
+    .tabel-data th,
+    .tabel-data td {
+        padding: 6px 8px;
+    }
+
+    .tabel-data .kolom-penulis {
+        display: none;
+    }
+}
+
+/* 7. Pencarian, form, dan tombol */
+.konten h2 {
+    margin: 28px 0 12px;
+    font-size: 18px;
+}
+
+.sidebar input[type="text"],
+.form-buku input,
+.form-buku select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+.sidebar ul + h2 {
+    margin-top: 24px;
+}
+
+.ringkas {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.form-buku {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-buku p {
+    flex: 1 1 160px;
+    margin: 0;
+}
+
+.form-buku label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-buku button {
+    align-self: flex-end;
+}
+
+/* 8. Kelas yang dipasang lewat javaScript */
+.tabel-data tbody tr.dipilih {
+    background-color: #e0e7ff;
+}
+
+.tabel-data tbody tr.menipis td:last-child {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* 9. Tanda kolom salah dan kotak pesan */
+.form-buku input.salah {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.pesan-error {
+    margin: 16px 0 0;
+    padding: 12px 12px 12px 32px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.pesan-sukses {
+    margin: 16px 0 0;
+    padding: 12px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    color: #065f46;
+    font-size: 14px;
+}
+
+.pesan-error:empty,
+.pesan-sukses:empty {
+    display: none;
+}
+
+/* 10. Judul halaman dan kotak pesan */
+.konten h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.konten .pesan-error,
+.konten .pesan-sukses {
+    margin: 14px 0 18px;
+}
+
+.tabel-data th:last-child,
+.tabel-data td:last-child {
+    white-space: nowrap;
+}
+
+/* 11. Jarak blok di dalam sidebar */
+.sidebar form + h2,
+.sidebar ul + h2 {
+    margin-top: 26px;
+}
+
+.sidebar .form-buku button {
+    width: 100%;
+}
+
+/* 12. [TAMBAHAN] Urutan sidebar: konten di kiri, sidebar di kanan */
+.konten {
+    order: 1;
+}
+
+.sidebar {
+    order: 2;
+}
+
+/* 13. [TAMBAHAN] Kategori aktif dan ringkasan di sidebar */
+.sidebar li a.aktif {
+    background-color: #eef2ff;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.ringkasan li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.ringkasan li strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* 14. [TAMBAHAN] Nama pengguna dan tombol Keluar di navbar */
+.menu .pengguna {
+    margin-left: 20px;
+    padding-left: 20px;
+    border-left: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.menu a.keluar {
+    margin-left: 4px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+/* 15. Halaman masuk */
+.latar-masuk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+.kartu-masuk {
+    width: 380px;
+    padding: 28px 32px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.kartu-masuk h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.kartu-masuk .ringkas {
+    margin: 0 0 20px;
+}
+
+.kartu-masuk .pesan-error {
+    margin: 14px 0;
+}
+
+.form-vertikal label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-vertikal input,
+.form-vertikal select {
+    padding: 9px 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.form-vertikal button {
+    align-self: flex-start;
+}
+
+ul.pesan-error {
+    margin: 0 0 18px;
+    padding: 12px 12px 12px 30px;
+    background-color: #fdecef;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    color: #dc2626;
+}
+
+.form-cari label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-cari input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* 16. Form vertikal dan pesan error */
+.form-vertikal {
+    max-width: 460px;
+}
+
+.form-vertikal p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+
+/* 17. [TAMBAHAN] Pilihan urutan katalog */
+.form-urut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 16px;
+}
+
+.form-urut label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-urut select {
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+/* 18. [TAMBAHAN] Halaman daftar kategori */
+.tabel-data th.angka,
+.tabel-data td.angka {
+    text-align: right;
+}
+
+.tabel-data tfoot td {
+    background-color: #f1f5f9;
+    font-weight: 700;
+}
+
+.tabel-data td a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.tabel-data td a:hover {
+    text-decoration: underline;
+}
+
+.form-hapus {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Tombol Hapus berwarna merah */
+.form-hapus button.tombol-bahaya {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+.form-hapus button.tombol-bahaya:hover {
+    background-color: #b91c1c;
+}
+
+/* =====================================
+   MODUL 9: MODE TERANG DAN MODE GELAP
+   ===================================== */
+
+/* Pengaturan pilihan tema di navbar */
+.form-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 12px;
+}
+
+.form-tema select {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
+}
+
+.form-tema button {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+/* Warna dasar mode gelap */
+body.tema-gelap {
+    color: #e2e8f0;
+    background-color: #0f172a;
+}
+
+/* Navbar mode gelap */
+body.tema-gelap .navbar {
+    background-color: #1e293b;
+    border-bottom-color: #334155;
+}
+
+body.tema-gelap .brand {
+    color: #a5b4fc;
+}
+
+body.tema-gelap .menu a {
+    color: #cbd5e1;
+}
+
+body.tema-gelap .menu a:hover {
+    color: #a5b4fc;
+    border-bottom-color: #a5b4fc;
+}
+
+/* Konten dan sidebar mode gelap */
+body.tema-gelap .konten,
+body.tema-gelap .sidebar {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+/* Teks ringkasan */
+body.tema-gelap .ringkas {
+    color: #cbd5e1;
+}
+
+body.tema-gelap .ringkasan li {
+    color: #cbd5e1;
+}
+
+body.tema-gelap .ringkasan li strong {
+    color: #f8fafc;
+}
+
+/* Tabel mode gelap */
+body.tema-gelap .tabel-data th,
+body.tema-gelap .tabel-data td {
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+body.tema-gelap .tabel-data thead th,
+body.tema-gelap .tabel-data tfoot td {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.tema-gelap .tabel-data tbody tr:hover {
+    background-color: #334155;
+}
+
+body.tema-gelap .tabel-data caption {
+    color: #cbd5e1;
+}
+
+/* Link kategori mode gelap */
+body.tema-gelap .sidebar li a {
+    color: #e2e8f0;
+}
+
+body.tema-gelap .sidebar li a:hover,
+body.tema-gelap .sidebar li a.aktif {
+    background-color: #334155;
+    color: #a5b4fc;
+}
+
+/* Form dan kolom input mode gelap */
+body.tema-gelap input,
+body.tema-gelap select,
+body.tema-gelap textarea,
+body.tema-gelap .form-tema select {
+    background-color: #334155;
+    color: #f8fafc;
+    border-color: #64748b;
+}
+
+body.tema-gelap input::placeholder {
+    color: #cbd5e1;
+}
+
+/* Kartu login mode gelap */
+body.tema-gelap .kartu-masuk {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+body.tema-gelap .form-vertikal label,
+body.tema-gelap .form-cari label {
+    color: #cbd5e1;
+}
+
+/* Footer mode gelap */
+body.tema-gelap .kaki {
+    color: #cbd5e1;
+}
+
+/* Link tabel mode gelap */
+body.tema-gelap .tabel-data td a {
+    color: #a5b4fc;
+}
